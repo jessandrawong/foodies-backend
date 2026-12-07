@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Foodies API Documentation</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍴%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff5f9;
+            color: #344444;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #f8c8dc;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 6px solid #40bdb7;
+        }
+
+        header h1 {
+            color: #087f82;
+            font-size: 42px;
+            margin: 0;
+        }
+
+        header p {
+            color: #536565;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border: 1px solid #f0d4df;
+            box-shadow: 0 4px 12px #0000000d;
+        }
+
+        h2 {
+            color: #087f82;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #087f82;
+        }
+
+        .base-url {
+            background-color: #d8f5f1;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #087f82;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fff5f9;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .get {
+            background-color: #d8f5e7;
+            color: #176d48;
+        }
+
+        .post {
+            background-color: #fff0c7;
+            color: #805d00;
+        }
+
+        .put {
+            background-color: #dceaff;
+            color: #2459a6;
+        }
+
+        .delete {
+            background-color: #ffdce5;
+            color: #a52c4b;
+        }
+
+        pre {
+            background-color: #203d40;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        a {
+            color: #087f82;
+        }
+
+        footer {
+            background-color: #087f82;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍴 Foodies API</h1>
+
+        <p>
+            Good food, happy moments.
+        </p>
+
+        <p>
+            REST API Documentation
+        </p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>About Foodies</h2>
+
+            <p>
+                Foodies is a recipe collection platform
+                that allows food lovers to discover,
+                create, update and delete recipes.
+            </p>
+
+            <p>
+                The API is built using Node.js, Express.js
+                and PostgreSQL hosted on Supabase.
+            </p>
+        </section>
+
+        <section>
+            <h2>Base URL</h2>
+
+            <div class="base-url" id="base-url">
+                Loading API URL...
+            </div>
+
+            <p>
+                Add an endpoint to the base URL
+                to access the API.
+            </p>
+
+            <p>
+                <a href="/health">Check API Health</a>
+            </p>
+        </section>
+
+        <section>
+            <h2>API Features</h2>
+
+            <ul>
+                <li>Retrieve all recipes.</li>
+                <li>Retrieve a recipe by ID.</li>
+                <li>Create new recipes.</li>
+                <li>Update existing recipes.</li>
+                <li>Delete recipes.</li>
+                <li>Retrieve all users.</li>
+                <li>Create new users.</li>
+                <li>Retrieve recipe categories.</li>
+                <li>Store data in PostgreSQL.</li>
+                <li>Validate incoming information.</li>
+                <li>Handle common API errors.</li>
+                <li>Use parameterized SQL queries.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>API Endpoints</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Description</th>
+                            <th>Success</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/</td>
+                            <td>API documentation</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/health</td>
+                            <td>Check API status</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/test-db</td>
+                            <td>Test database connection</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/recipes</td>
+                            <td>Get all recipes</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/recipes/:id</td>
+                            <td>Get one recipe</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method post">
+                                    POST
+                                </span>
+                            </td>
+                            <td>/recipes</td>
+                            <td>Add a recipe</td>
+                            <td>201</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method put">
+                                    PUT
+                                </span>
+                            </td>
+                            <td>/recipes/:id</td>
+                            <td>Update a recipe</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method delete">
+                                    DELETE
+                                </span>
+                            </td>
+                            <td>/recipes/:id</td>
+                            <td>Delete a recipe</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/users</td>
+                            <td>Get all users</td>
+                            <td>200</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method post">
+                                    POST
+                                </span>
+                            </td>
+                            <td>/users</td>
+                            <td>Add a user</td>
+                            <td>201</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <span class="method get">
+                                    GET
+                                </span>
+                            </td>
+                            <td>/categories</td>
+                            <td>Get all categories</td>
+                            <td>200</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>How to Use the API</h2>
+
+            <h3>GET All Recipes</h3>
+
+            <pre>GET /recipes</pre>
+
+            <p>
+                Returns an array containing all recipes.
+            </p>
+
+            <h3>GET One Recipe</h3>
+
+            <pre>GET /recipes/1</pre>
+
+            <p>
+                Replace 1 with an existing recipe ID.
+            </p>
+
+            <h3>POST Add Recipe</h3>
+
+            <pre>POST /recipes</pre>
+
+            <p>Content-Type: application/json</p>
+
+            <pre>{
+    "name": "Creamy Mushroom Pasta",
+    "ingredients": "Pasta, mushrooms, cream, garlic",
+    "author": 1,
+    "category": 1,
+    "instructions": "Cook pasta and mix with mushroom sauce."
+}</pre>
+
+            <p>
+                Author and category must be valid IDs
+                from the users and categories tables.
+            </p>
+
+            <h3>PUT Update Recipe</h3>
+
+            <pre>PUT /recipes/1</pre>
+
+            <p>Content-Type: application/json</p>
+
+            <pre>{
+    "name": "Garlic Mushroom Pasta",
+    "ingredients": "Pasta, mushrooms, garlic, olive oil",
+    "author": 1,
+    "category": 1,
+    "instructions": "Cook pasta and fry mushrooms with garlic."
+}</pre>
+
+            <h3>DELETE Recipe</h3>
+
+            <pre>DELETE /recipes/1</pre>
+
+            <p>
+                Replace 1 with the ID of the recipe
+                you want to delete.
+                No request body is required.
+            </p>
+
+            <h3>GET All Users</h3>
+
+            <pre>GET /users</pre>
+
+            <h3>POST Add User</h3>
+
+            <pre>POST /users</pre>
+
+            <p>Content-Type: application/json</p>
+
+            <pre>{
+    "name": "Sophie",
+    "email": "sophie@example.com"
+}</pre>
+
+            <h3>GET All Categories</h3>
+
+            <pre>GET /categories</pre>
+
+        </section>
+
+        <section>
+            <h2>HTTP Status Codes</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>200 OK</td>
+                            <td>Request successful</td>
+                        </tr>
+
+                        <tr>
+                            <td>201 Created</td>
+                            <td>New record created</td>
+                        </tr>
+
+                        <tr>
+                            <td>400 Bad Request</td>
+                            <td>Invalid or missing information</td>
+                        </tr>
+
+                        <tr>
+                            <td>404 Not Found</td>
+                            <td>Record or endpoint not found</td>
+                        </tr>
+
+                        <tr>
+                            <td>409 Conflict</td>
+                            <td>Duplicate record</td>
+                        </tr>
+
+                        <tr>
+                            <td>500 Internal Server Error</td>
+                            <td>Unexpected server error</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Technologies Used</h2>
+
+            <ul>
+                <li>React and Vite</li>
+                <li>HTML, CSS and JavaScript</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>PostgreSQL</li>
+                <li>Supabase</li>
+                <li>Postman</li>
+                <li>Git and GitHub</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Foodies API</p>
+        <p>Developed by Jessandra Wong</p>
+        <p>Made for food lovers.</p>
+    </footer>
+
+    <script>
+        const baseUrl = window.location.origin;
+
+        const baseUrlElement =
+            document.getElementById("base-url");
+
+        baseUrlElement.textContent = baseUrl;
+    </script>
+
+</body>
+</html>
